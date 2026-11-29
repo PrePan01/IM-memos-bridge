@@ -1,0 +1,28 @@
+services:
+  qq-memos:
+    build: .
+    network_mode: host
+    env_file:
+      - path: bridge.env
+        required: false
+        format: raw
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  setup:
+    profiles: [setup]
+    build: .
+    command: ["node", "setup.mjs"]
+    user: "0:0"
+    network_mode: host
+    init: true
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - .:/setup-data

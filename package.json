@@ -1,0 +1,8 @@
+{
+  "name": "qq-memos-bridge",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@tencent-connect/qqbot-nodejs": "1.0.6"
+  }
+}
