@@ -1,8 +1,9 @@
 {
-  "name": "qq-memos-bridge",
+  "name": "IM-memos-bridge",
   "private": true,
   "type": "module",
   "dependencies": {
-    "@tencent-connect/qqbot-nodejs": "1.0.6"
+    "@tencent-connect/qqbot-nodejs": "1.0.6",
+    "qrcode-terminal": "0.12.0"
   }
 }

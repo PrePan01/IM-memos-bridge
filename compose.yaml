@@ -26,3 +26,35 @@ services:
       - no-new-privileges:true
     volumes:
       - .:/setup-data
+
+  weixin-memos:
+    profiles: [weixin]
+    build: .
+    command: ["node", "weixin.mjs"]
+    network_mode: host
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - weixin-state:/var/lib/weixin-memos
+
+  weixin-setup:
+    profiles: [weixin-setup]
+    build: .
+    command: ["node", "weixin.mjs", "setup"]
+    network_mode: host
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - weixin-state:/var/lib/weixin-memos
+
+volumes:
+  weixin-state:
