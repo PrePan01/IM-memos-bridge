@@ -1,6 +1,6 @@
 # IM-memos-bridge
 
-给自己的 QQ 机器人或微信 ClawBot 发一条文字，它会在 Memos 新建一条私密笔记，并回复「保存成功」。例如，发 `周五记得订车票 #待办`，就能在 Memos 里找到笔记和标签。
+通过给自己的 QQ 机器人或微信 ClawBot 发消息，直接保存至 [Memos](https://usememos.com/) 。例如，发 `周五记得订车票 #待办`，就能在 Memos 里找到笔记和标签。
 
 机器人只接收绑定账号发来的私聊，目前支持纯文字。服务在服务器上常驻，无需另开公网端口。
 
@@ -13,7 +13,7 @@
 
 ## 首次部署 QQ
 
-把项目文件放到服务器的 **`/opt/qq-memos/`**，包括隐藏文件 `.dockerignore`。登录服务器，进入该目录后执行：
+把项目文件放到服务器的任意目录下，包括隐藏文件 `.dockerignore`。登录服务器，进入该目录后执行：
 
 ```bash
 sudo docker compose run --rm --build setup && sudo docker compose up -d --build
